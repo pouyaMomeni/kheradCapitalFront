@@ -65,9 +65,11 @@ export function MotionRoot() {
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const el = proxies.get(e.target) ?? (e.target as HTMLElement);
-          el.classList.add("is-in");
-          if (el.dataset.count) countUp(el);
+          const els = proxies.get(e.target) ?? [e.target as HTMLElement];
+          els.forEach((el) => {
+            el.classList.add("is-in");
+            if (el.dataset.count) countUp(el);
+          });
           io.unobserve(e.target);
         });
       },
@@ -75,12 +77,12 @@ export function MotionRoot() {
     );
     // Fully clipped elements (clip-path) never report as intersecting,
     // so clip reveals are observed through their parent.
-    const proxies = new Map<Element, HTMLElement>();
+    const proxies = new Map<Element, HTMLElement[]>();
     document
       .querySelectorAll<HTMLElement>("[data-anim]:not([data-hero] [data-anim]), [data-count]")
       .forEach((el) => {
         const target = el.dataset.anim?.startsWith("clip") && el.parentElement ? el.parentElement : el;
-        if (target !== el) proxies.set(target, el);
+        if (target !== el) proxies.set(target, [...(proxies.get(target) ?? []), el]);
         io.observe(target);
       });
 

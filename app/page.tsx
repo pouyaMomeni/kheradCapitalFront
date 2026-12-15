@@ -1,6 +1,6 @@
+import { MotionRoot } from "./_components/motion-root";
 import { Hero } from "./_components/hero";
 import { Capabilities, CapitalProtection, Services } from "./_components/interactive";
-import { MotionRoot } from "./_components/motion-root";
 import { Cta, Footer, Metrics, Statement } from "./_components/sections";
 
 export default function Home() {
